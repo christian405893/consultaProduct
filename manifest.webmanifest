@@ -1,6 +1,6 @@
 {
-  "name": "Consulta AMA",
-  "short_name": "Consulta AMA",
+  "name": "Consulta Tabela",
+  "short_name": "Consulta Tabela",
   "description": "Consulta de produtos por NCE, grupo ou descrição",
   "start_url": "./index.html",
   "scope": "./",

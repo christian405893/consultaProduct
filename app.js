@@ -790,7 +790,7 @@ function pintarA4() {
   let sq = 0, sd = 0, sv = 0, sx = 0;
   const linhas = l.map(i => { const dp = disponivel(i); sq += numInt(i.qtd) || 0; sd += i.defeito || 0; sv += i.vend || 0; sx += dp || 0;
     return `<tr${dp === 0 ? ' class="zero"' : ''}><td>${esc(i.grupo || '')}</td><td><b>${esc(i.nce)}</b></td><td class="nm">${esc(i.nome || '')}</td><td>${esc(i.cor || '')}</td><td class="n">${esc(i.qtd || '—')}</td><td class="n">${i.defeito || 0}</td><td class="n">${i.vend || 0}</td><td class="n"><b>${dp == null ? '—' : dp}</b></td><td class="n">${R(i.preco)}</td><td class="n">${R(i.g1)}</td><td class="n">${R(i.g2)}</td></tr>`; }).join('');
-  $('#a4Papel').innerHTML = `<h2>Consulta AMA · Tabela de produtos${loja ? ' · ' + esc(loja) : ''}</h2>
+  $('#a4Papel').innerHTML = `<h2>Consulta Tabela · Tabela de produtos${loja ? ' · ' + esc(loja) : ''}</h2>
     <div class="a4sub">Tabela de ${esc(dia || '—')} · ${l.length} produtos · gerada em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div>
     <table class="a4t"><thead><tr><th>Grupo</th><th>NCE</th><th>Produto</th><th>Cor</th><th>Saldo</th><th>Quebr.</th><th>Vend.</th><th>Disp.</th><th>Preço à vista</th><th>GE1</th><th>GE2</th></tr></thead><tbody>${linhas || '<tr><td colspan="11">Nenhum produto.</td></tr>'}</tbody>
     <tfoot><tr><td colspan="4"><b>Totais</b></td><td class="n">${sq}</td><td class="n">${sd}</td><td class="n">${sv}</td><td class="n"><b>${sx}</b></td><td colspan="3"></td></tr></tfoot></table>`;

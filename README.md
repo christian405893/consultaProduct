@@ -1,8 +1,8 @@
-# Consulta AMA — by ronaldodev
+# Consulta Tabela — by ronaldodev
 
 App para o celular (PWA) para consultar produtos, saldo, preço e seguro da loja, e simular o parcelamento.
 
-Link: https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+Link: https://christian405893.github.io/consultaProduct/
 
 ## Primeiro acesso
 1. Abra o link no celular.
