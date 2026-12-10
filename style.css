@@ -189,3 +189,15 @@ nav button{min-width:0}
   .a4t thead{display:table-header-group}.a4t tr{break-inside:avoid}
 }
 #a4[hidden]{display:none!important}
+
+/* vendedor: só o essencial */
+.sovend{display:none}body:not(.is-admin) .sovend{display:inline}
+.entbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.entbtns .btn{display:flex;flex-direction:column;gap:2px;padding:10px 8px;text-align:center}
+.entbtns .btn span{font-size:20px;font-weight:700}
+.entbtns .btn small{font-size:12px;opacity:.75;line-height:1.2}
+#eDisp{font-size:26px}
+#simGar .chip{font-size:16px;padding:14px 12px;border-radius:12px;text-align:left}
+#estCard .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#estCard .meta>div:nth-child(4){order:-2;grid-column:1/-1;font-size:17px}
+#estCard .meta>div:nth-child(1){order:-1}

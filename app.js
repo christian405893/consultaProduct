@@ -115,7 +115,7 @@ async function buscar() {
   const itens = await todos();
   $('#total').textContent = itens.length ? itens.length + ' produtos' : '';
   const box = $('#resultados');
-  if (!itens.length) { box.innerHTML = '<div class="empty">Nenhum produto ainda.<br>Vá em <b>Tabela</b> e importe o arquivo da semana.</div>'; return; }
+  if (!itens.length) { box.innerHTML = '<div class="empty">A tabela de hoje ainda não chegou.<br><span class="soadm">Vá em <b>Tabela</b> e importe o arquivo da semana.</span><span class="sovend">Fale com o supervisor ou espere o aviso <b>Tabela atualizada</b>.</span></div>'; return; }
   if (!raw) { box.innerHTML = '<div class="empty">Digite qualquer parte: grupo, NCE, descrição, cor, preço ou saldo.<br><small>Ex.: <i>fogao atlas</i> · <i>200974</i> · <i>grupo 2 branco</i> · <i>1799</i></small></div>'; return; }
   const res = filtrarBusca(itens, raw);
   const digits = raw.replace(/^nce\W*/i, '').replace(/\s/g, '');
@@ -529,7 +529,7 @@ $('#restore').onchange = async e => {
 
 /* ---------- Produto: estoque, quebrados e simulação ---------- */
 const Sim = Simulador;
-let atual = null, sim = { tipo: 'crediario', gar: '' }, tSalvar;
+let atual = null, sim = { tipo: 'crediario', gar: 'nenhuma' }, tSalvar;
 
 function salvarAtual() { clearTimeout(tSalvar); tSalvar = setTimeout(salvarAgora, 400); }
 async function salvarAgora() {
@@ -546,7 +546,7 @@ async function salvarAgora() {
 async function abrirProduto(id) {
   atual = (await todos()).find(i => i.id === id);
   if (!atual) return;
-  sim = { tipo: 'crediario', gar: '' };
+  sim = { tipo: 'crediario', gar: 'nenhuma' };
   $('#shNce').textContent = 'NCE: ' + atual.nce;
   $('#shNome').textContent = atual.nome || '(sem descrição)';
   $('#fPreco').value = atual.preco || '';
@@ -665,8 +665,7 @@ $('#simBtn').onclick = () => { $('#simBtn').hidden = true; $('#simBox').hidden =
 $('#simTipo').addEventListener('click', e => {
   const b = e.target.closest('[data-tipo]'); if (!b) return;
   sim.tipo = b.dataset.tipo;
-  if (sim.tipo === 'cartao' && !sim.gar) sim.gar = 'nenhuma';          // no cartão a garantia é opcional
-  if (sim.tipo === 'crediario' && sim.gar === 'nenhuma') sim.gar = ''; // no crediário é obrigatória
+  if (!sim.gar) sim.gar = 'nenhuma';                                   // GE é opcional nos dois (Sem GE já vem marcado)
   renderGarantias(); renderSim();
 });
 $('#simGar').addEventListener('click', e => {
@@ -678,10 +677,8 @@ function renderGarantias() {
   document.querySelectorAll('#simTipo [data-tipo]').forEach(b => b.classList.toggle('on', b.dataset.tipo === sim.tipo));
   const v = k => { const c = Sim.cents(atual[k]); return c ? ' · ' + Sim.brl(c) : ' · informe o valor'; };
   const op = [['g1', 'GE1' + v('g1')], ['g2', 'GE2' + v('g2')]];
-  if (sim.tipo === 'cartao') op.unshift(['nenhuma', 'Sem GE']);
-  $('#simGar').innerHTML = op.map(([k, t]) => `<button class="btn chip${sim.gar === k ? ' on' : ''}" data-gar="${k}">${t}</button>`).join('') +
-    // crediário sem seguro: botão discreto, só para quando o cliente desiste
-    (sim.tipo === 'crediario' ? `<button class="mini${sim.gar === 'nenhuma' ? ' on' : ''}" data-gar="nenhuma">Sem GE</button>` : '');
+  op.unshift(['nenhuma', 'Sem GE']);
+  $('#simGar').innerHTML = op.map(([k, t]) => `<button class="btn chip${sim.gar === k ? ' on' : ''}" data-gar="${k}">${t}</button>`).join('');
 }
 
 // Entrada mínima do crediário, sobre o valor do produto (sem o seguro)
@@ -689,9 +686,8 @@ function renderEntradaSugerida() {
   const box = $('#simEnt'), preco = Sim.cents(atual && atual.preco);
   if (sim.tipo !== 'crediario' || !preco) { box.innerHTML = ''; return; }
   const e20 = Math.round(preco * 0.2), e40 = Math.round(preco * 0.4);
-  box.innerHTML = `<div class="ent"><p><b>Cliente da loja</b> que comprou no crediário nos últimos 5 meses: entrada de 20% do produto = <b>${Sim.brl(e20)}</b> <button class="mini" data-ent="${e20}">usar como entrada</button></p>
-    <p><b>Não é cliente</b>, ou comprou no crediário há mais de 6 meses: entrada de 40% do produto = <b>${Sim.brl(e40)}</b> <button class="mini" data-ent="${e40}">usar como entrada</button></p>
-    <p class="hint">Cálculo sobre o preço à vista do produto (${Sim.brl(preco)}), sem o seguro.</p></div>`;
+  box.innerHTML = `<div class="entbtns"><button class="btn" data-ent="${e20}"><b>Entrada 20%</b><span>${Sim.brl(e20)}</span><small>Cliente da loja (comprou nos últimos 5 meses)</small></button>
+    <button class="btn" data-ent="${e40}"><b>Entrada 40%</b><span>${Sim.brl(e40)}</span><small>Não é cliente, ou comprou há mais de 6 meses</small></button></div>`;
 }
 $('#simEnt').addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-ent]'); if (!b) return;
