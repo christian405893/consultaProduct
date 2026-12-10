@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5fff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Consulta AMA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Consulta AMA</h1>
+  <span id="total" class="muted"></span><small id="ver" class="muted">v45</small>
+  <button id="lojaBtn" class="lojabtn">📍 Só neste aparelho</button><button id="tagBtn" class="tagbtn" hidden></button>
+</header>
+<div id="aviso" class="aviso" hidden></div>
+
+<main>
+  <!-- BUSCA -->
+  <section id="tab-busca" class="tab active">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Código NCE (6 dígitos) ou nome">
+    <button id="novoBtn" class="btn novo soadm">➕ Adicionar produto manualmente</button>
+    <div id="lojaInfo" class="lojainfo" hidden></div>
+    <div id="resultados"></div>
+  </section>
+
+  <!-- ESCANEAR -->
+  <section id="tab-scan" class="tab">
+    <p class="hint">Fotografe a folha A4 bem reta e com boa luz. Pode enviar várias fotos de uma vez da galeria.<br><b>Tabela larga?</b> Tire em 2 fotos: uma do <b>NCE até a Descrição</b> e outra da <b>Descrição até o Preço</b> (a Descrição precisa aparecer nas duas). O app junta sozinho.</p>
+    <div class="row">
+      <label class="btn primary">📷 Tirar foto
+        <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <label class="btn">🖼️ Da galeria (várias)
+        <input id="gal" type="file" accept="image/*" multiple hidden>
+      </label>
+    </div>
+    <div class="row">
+      <label class="btn">📄 Enviar PDF (Adobe Scan)
+        <input id="pdf" type="file" accept="application/pdf,.pdf" hidden>
+      </label>
+      <label class="btn">📥 Importar arquivo pronto
+        <input id="pronto" type="file" accept="application/json,.json" hidden>
+      </label>
+    </div>
+    <details class="colar" id="colar">
+      <summary>📋 Colar texto (Google Lens)</summary>
+      <p class="hint">Abra a foto da folha no <b>Google Lens</b> (ou Google Fotos → Lens), toque em <b>Copiar texto</b>, cole aqui e toque em <b>Ler texto colado</b>. Copie a folha inteira de uma vez.</p>
+      <textarea id="colado" rows="7" placeholder="Cole aqui o texto copiado…" spellcheck="false"></textarea>
+      <button id="lerColado" class="btn primary">Ler texto colado</button>
+    </details>
+    <div id="fila"></div>
+    <div id="progresso" class="progress" hidden><div id="barra"></div><span id="ptxt"></span></div>
+    <button id="cancelar" class="mini" hidden>cancelar leitura</button>
+    <div id="partes" class="partes" hidden></div>
+    <div id="recusa" class="recusa" hidden></div>
+    <div id="revisao" hidden>
+      <h2>Revisar dados lidos</h2>
+      <p id="pdfResumo" class="hint" hidden></p>
+      <p class="hint">Confira o código, produto, qtd e preço. Corrija o que estiver errado ou apague linhas inválidas.</p>
+      <div id="linhas"></div>
+      <div class="row">
+        <label class="btn" for="cam">📷 Tirar mais fotos</label>
+        <label class="btn" for="gal">🖼️ Escolher mais fotos</label>
+      </div>
+      <label class="fld" id="rotuloBox" hidden>Nome desta atualização (todos da tabela vão ver)<input id="rotulo" type="text" autocomplete="off"></label>
+      <div class="row">
+        <button id="salvar" class="btn primary">Salvar na tabela</button>
+        <button id="descartar" class="btn">Descartar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA -->
+  <section id="tab-tabela" class="tab">
+    <button id="digAbrir" class="btn primary big soadm">✍️ Adicionar tabela (digitar)</button>
+    <div id="digPainel" class="soadm" hidden>
+      <button id="digFechar" class="mini" style="align-self:auto">✕ fechar digitação</button>
+    <div class="muted" id="digLoja"></div>
+    <div id="digInicio">
+      <h2>Adicionar tabela</h2>
+      <p class="hint">Qual tabela você vai digitar agora? O app junta as duas pelo NCE: cada produto fica com seguro, preço e estoque num cadastro só. Pode digitar as folhas em qualquer ordem, e até pessoas diferentes em aparelhos diferentes.</p>
+      <button id="digEscSeguro" class="btn primary big">🛡️ Tabela de seguros (garantia)</button>
+      <button id="digEscProdutos" class="btn primary big">📦 Tabela de produtos</button>
+      <div id="digResumo" class="card"></div>
+    </div>
+    <div id="digTela" hidden>
+      <button id="digTrocar" class="mini" style="align-self:auto">← trocar de tabela</button>
+      <div class="chips" id="digModo"></div>
+      <div class="row">
+        <label class="btn">📷 Ler foto e preencher<input id="digCam" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="btn">🖼️ Fotos da galeria<input id="digGal" type="file" accept="image/*" multiple hidden></label>
+      </div>
+      <div id="digProg" class="hint" hidden></div>
+      <p class="hint" id="digDica"></p>
+      <div id="digLinhas"></div>
+      <div class="row">
+        <button id="digAdd" class="btn">➕ Linha</button>
+        <button id="digLimpar" class="btn">Limpar</button>
+      </div>
+      <p id="digMsg" class="hint"></p>
+      <button id="digSalvar" class="btn primary big">Salvar</button>
+    </div>
+  </div>
+    <div id="tabelaCorpo">
+    <div class="row">
+      <button id="a4Abrir" class="btn primary">📄 Tabela completa (folha A4)</button>
+      <button id="csv" class="btn">Exportar CSV</button>
+      <button id="backup" class="btn soadm">Backup</button>
+      <label class="btn soadm">Restaurar<input id="restore" type="file" accept="application/json" hidden></label>
+    </div>
+    <div class="card soadm">
+      <b>📥 Importar tabela da semana</b>
+      <p class="hint">Escolha o arquivo que o Christian mandou (ex.: <i>tabela-AMA-2026-12-09.json</i>, pode vir do WhatsApp). Ele já entra na tabela da loja e todos os vendedores veem.</p>
+      <label class="btn primary">Escolher arquivo<input id="pronto2" type="file" accept="*/*" hidden></label>
+    </div>
+    <div class="card" id="logUpd" hidden></div>
+    <div class="card" id="logDia" hidden></div>
+    <div class="card soadm" id="faltas"></div>
+    <div id="folhas" class="soadm"></div>
+    </div>
+  </section>
+  <section id="tab-meu" class="tab"><h2>👤 Meu espaço</h2><div id="meuCorpo"></div></section>
+  <section id="tab-sup" class="tab"><h2>👥 Painel do supervisor</h2><div id="supCorpo"></div></section>
+  <!-- ADMINISTRADOR -->
+  <section id="tab-admin" class="tab">
+    <h2>🔧 Administrador</h2>
+    <p class="hint" id="admInfo"></p>
+    <div id="admCorpo">
+      <div class="card">
+        <b>🏬 Loja</b>
+        <p class="hint">Controle remoto: vale para todos os aparelhos assim que eles abrirem com internet.</p>
+        <button id="admApagar" class="btn big">🗑 Apagar a tabela de todos os aparelhos</button>
+        <label class="fld">Mensagem para quem for bloqueado (opcional)<input id="admAviso" type="text" autocomplete="off" placeholder="ex.: Acesso encerrado."></label>
+        <div class="row"><button id="admBloquear" class="btn">🔒 Bloquear a loja para todos</button><button id="admLiberar" class="btn">🔓 Liberar a loja</button></div>
+        <p id="admMsg" class="hint"></p>
+      </div>
+      <div class="card" id="admUsuarios"></div>
+      <div class="card" id="admEntSai">
+        <b>📥📤 O que entra e o que sai</b>
+        <label class="fld">Dia<select id="admDia"></select></label>
+        <div class="res"></div>
+      </div>
+      <div class="card"><button id="admHist" class="btn">📜 Histórico completo da tabela</button> <button id="admSair" class="btn">Sair do modo administrador</button></div>
+    </div>
+  </section>
+</main>
+<div id="a4" hidden>
+  <div class="a4bar no-print">
+    <button id="a4Fechar" class="btn">← Voltar</button>
+    <input id="a4Q" type="search" placeholder="Filtrar (NCE, nome, grupo)" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="a4Saldo"> só com saldo</label>
+    <button id="a4Imp" class="btn primary">🖨 Imprimir / PDF</button>
+  </div>
+  <div class="a4cont"><div class="papel" id="a4Papel"></div></div>
+</div>
+<div id="bloqueio" hidden><div class="acbox"><h1 id="blTitulo"></h1><p id="blMsg" class="hint"></p><button id="blOk" class="btn primary big">OK</button></div></div>
+<div class="by fixo">by ronaldodev · v45</div>
+
+<nav>
+  <button data-tab="busca" class="on">🔍<span>Buscar</span></button>
+  <button data-tab="scan" class="soadm">📷<span>Escanear</span></button>
+  <button data-tab="tabela">📋<span>Tabela</span></button>
+  <button data-tab="meu">👤<span>Meu espaço</span></button>
+  <button data-tab="sup" class="sosup">👥<span>Painel</span></button>
+  <button data-tab="admin" class="soadm">🔧<span>Admin</span></button>
+</nav>
+
+<!-- PRODUTO (estoque + simulação) -->
+<div id="sheet" hidden>
+  <div class="sh">
+    <button id="sheetFechar" aria-label="Voltar">←</button>
+    <div><div id="shNce" class="shnce"></div><div id="shNome"></div></div>
+  </div>
+  <div class="shbody">
+    <div class="card" id="estCard">
+      <div class="meta">
+        <div>Estoque<b id="eQtd"></b></div>
+        <div>Quebrados<span class="step"><button id="defMenos" aria-label="Menos um quebrado">−</button><b id="eDef"></b><button id="defMais" aria-label="Mais um quebrado">+</button></span></div>
+        <div>Vendidos<span class="step"><button id="vendMenos" aria-label="Menos um vendido">−</button><b id="eVend"></b><button id="vendMais" aria-label="Mais um vendido">+</button></span></div>
+        <div>Disponível<b id="eDisp"></b></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="fld">Preço à vista (R$)<input id="fPreco" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="fld">Seguro 1 ano (R$)<input id="fG1" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="fld">Seguro 2 anos (R$)<input id="fG2" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="acoes"><button id="simBtn" class="btn big verde">Simular</button><button id="planoBtn" class="btn big plano">Gerar plano</button></div>
+    <div id="simBox" hidden>
+      <div id="simTipo" class="row seg">
+        <button class="btn on" data-tipo="crediario">Crediário</button>
+        <button class="btn" data-tipo="cartao">Cartão de crédito</button>
+      </div>
+      <div id="simGar" class="row seg col"></div>
+      <label class="fld">Entrada (R$)<input id="entrada" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+      <div id="simEnt"></div>
+      <div id="simRes"></div>
+    </div>
+  </div>
+</div>
+
+<div id="plano" hidden>
+  <div class="sh"><button id="planoVoltar" class="back" aria-label="Voltar">←</button><div><div class="shnce">Plano</div></div></div>
+  <div class="shbody">
+    <div class="card planoCard" id="planoCard"></div>
+    <div id="planoPar" class="row seg col"></div>
+    <p class="planoDica">Copie o plano e envie para a análise.</p>
+    <button id="planoCopiar" class="btn primary big">Copiar plano</button>
+    <button id="planoAceitar" class="btn verde big">✅ Cliente aceitou — registrar venda</button>
+  </div>
+</div>
+
+<div id="novo" hidden>
+  <div class="sh">
+    <button id="novoFechar" aria-label="Voltar">←</button>
+    <div><div class="shnce">Adicionar produto</div><div id="novoAviso"></div></div>
+  </div>
+  <div class="shbody">
+    <div class="card">
+      <label class="fld">NCE (6 números)<input id="nNce" type="text" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+      <label class="fld">Cor<input id="nCor" type="text" autocomplete="off"></label>
+      <label class="fld">Descrição<input id="nNome" type="text" autocomplete="off"></label>
+      <label class="fld">Estoque (quantidade)<input id="nQtd" type="text" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+      <label class="fld">Preço à vista (R$)<input id="nPreco" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="fld">Seguro 1 ano (R$)<input id="nG1" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="fld">Seguro 2 anos (R$)<input id="nG2" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p id="nMsg" class="hint"></p>
+    <button id="nSalvar" class="btn primary big">Salvar produto</button>
+  </div>
+</div>
+
+<div id="acesso" hidden>
+  <div class="acbox">
+    <h1>Consulta AMA</h1>
+    <p class="hint">Entre para ver a tabela da sua loja.</p>
+    <label class="fld">Seu nome<input id="acNome" type="text" autocomplete="off" placeholder="ex.: João"></label>
+    <label class="fld">Código de vendedor<input id="acCod" type="text" autocomplete="off" inputmode="text" placeholder="ex.: 1234"></label>
+    <label class="fld">Sigla da loja<input id="acLoja" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="ex.: AMA"></label>
+    <label class="fld">Senha da loja<span class="olho"><input id="acSenha" type="password" autocomplete="off"><button type="button" id="acVer" class="btn" aria-label="Mostrar senha">👁</button></span></label>
+    <p id="acMsg" class="hint"></p>
+    <button id="acEntrar" class="btn primary big">Entrar</button>
+    <p class="by">Consulta AMA · v45</p>
+  </div>
+</div>
+<div id="lojas" hidden>
+  <div class="sh"><button id="lojasFechar" aria-label="Voltar">←</button><div><div class="shnce">Tabelas das lojas</div><div>compartilhadas por nome + senha</div></div></div>
+  <div class="shbody">
+    <div class="card"><button id="lTrocarUsuario" class="mini">Trocar de usuário / sair</button><label class="fld">Seu nome (aparece no histórico)<input id="lUsuario" type="text" autocomplete="off" placeholder="ex.: João"></label></div>
+    <h2>Minhas tabelas</h2>
+    <div id="lojasLista"></div>
+    <h2 class="soadm">Entrar ou criar uma tabela</h2>
+    <div class="card soadm">
+      <label class="fld">Nome da tabela<input id="lNome" type="text" autocomplete="off" placeholder="ex.: Loja de Amarante"></label>
+      <label class="fld">Senha<input id="lSenha" type="password" autocomplete="off" placeholder="mínimo 6 caracteres"></label>
+      <label class="hint"><input id="lCopiar" type="checkbox"> ao criar, copiar para ela os produtos que já tenho neste aparelho</label>
+      <p id="lMsg" class="hint"></p>
+      <div class="row"><button id="lEntrar" class="btn primary">Entrar</button><button id="lCriar" class="btn">Criar tabela nova</button></div>
+      <p class="hint">Quem souber o nome e a senha vê e altera a tabela. Passe a senha só para quem é da loja, e use uma senha difícil.</p>
+    </div>
+    <details class="card soadm" id="nuvemCfg">
+      <summary>⚙️ Conexão com a nuvem (Firebase)</summary>
+      <p class="hint">Cole aqui o bloco <b>firebaseConfig</b> do seu projeto (veja o arquivo NUVEM-LEIA-ME.txt).</p>
+      <textarea id="fbTexto" rows="5" spellcheck="false" placeholder='const firebaseConfig = { apiKey: "...", projectId: "..." }'></textarea>
+      <p id="fbMsg" class="hint"></p>
+      <div class="row"><button id="fbSalvar" class="btn">Salvar</button><button id="fbTestar" class="btn">Testar conexão</button></div>
+      <div id="fbPassos"></div>
+    </details>
+  </div>
+</div>
+
+<div id="hist" hidden>
+  <div class="sh"><button id="histFechar" aria-label="Voltar">←</button><div><div class="shnce">Histórico de atualizações</div><div id="histNome"></div></div></div>
+  <div class="shbody" id="histLista"></div>
+</div>
+
+<div id="toast"></div>
+<script src="simulador.js"></script>
+<script src="parser.js"></script>
+<script src="nuvem-config.js"></script>
+<script src="nuvem.js"></script>
+<script src="pdfimport.js"></script>
+<script src="app.js"></script>
+<script src="digitar.js"></script>
+<script src="lojas.js"></script>
+<script src="vendas.js"></script>
+<script src="acesso.js"></script>
+</body>
+</html>

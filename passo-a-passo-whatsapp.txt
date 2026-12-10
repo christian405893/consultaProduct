@@ -1,0 +1,23 @@
+*Pesquisa NCE* 📲
+Link: https://christian405893.github.io/PesquisaProduct/
+
+*Primeiro acesso*
+1. Abra o link no celular
+2. Digite seu nome, seu código de vendedor, a sigla da loja (AMA) e a senha da loja
+3. Toque em Entrar
+
+*📦 Carregar a tabela que já está no app*
+1. Toque em 📋 Tabela (menu de baixo)
+2. Toque em "Carregar tabela do app"
+3. Pronto, os produtos aparecem na busca
+
+*🔍 Pesquisar produto*
+1. Toque em 🔍 Buscar
+2. Digite NCE, descrição, grupo, cor, preço ou saldo
+   Ex.: fogao atlas · 200974 · grupo 2 branco · 1799
+3. Toque no produto para ver saldo, preço e seguro
+
+*💰 Simular*
+No produto, toque em Simular (verde) e depois em Gerar plano. Toque em Copiar plano e mande para a análise.
+
+_by christianAMA_

@@ -1,0 +1,4 @@
+# tabelas com preços: nunca subir para o repositório público
+tabela-*.json
+*.tabela.json
+*.bat
