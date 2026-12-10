@@ -13,7 +13,7 @@
 <body>
 <header>
   <h1>Consulta Tabela</h1>
-  <span id="total" class="muted"></span><small id="ver" class="muted">v47</small>
+  <span id="total" class="muted"></span><small id="ver" class="muted">v48</small>
   <button id="lojaBtn" class="lojabtn">📍 Só neste aparelho</button><button id="tagBtn" class="tagbtn" hidden></button>
 </header>
 <div id="aviso" class="aviso" hidden></div>
@@ -158,7 +158,7 @@
   <div class="a4cont"><div class="papel" id="a4Papel"></div></div>
 </div>
 <div id="bloqueio" hidden><div class="acbox"><h1 id="blTitulo"></h1><p id="blMsg" class="hint"></p><button id="blOk" class="btn primary big">OK</button></div></div>
-<div class="by fixo">by ronaldodev · v47</div>
+<div class="by fixo">by ronaldodev · v48</div>
 
 <nav>
   <button data-tab="busca" class="on">🔍<span>Buscar</span></button>
@@ -190,6 +190,7 @@
       <label class="fld">Seguro 2 anos (R$)<input id="fG2" type="text" inputmode="decimal" autocomplete="off"></label>
     </div>
     <div class="acoes"><button id="simBtn" class="btn big verde">Simular</button><button id="planoBtn" class="btn big plano">Gerar plano</button></div>
+    <button id="cartAdd" class="btn big cartadd">🛒 Adicionar ao carrinho <small>(simular 2 ou mais produtos juntos)</small></button>
     <div id="simBox" hidden>
       <div id="simTipo" class="row seg">
         <button class="btn on" data-tipo="crediario">Crediário</button>
@@ -201,6 +202,12 @@
       <div id="simRes"></div>
     </div>
   </div>
+</div>
+
+<button id="cartBar" class="cartbar" hidden></button>
+<div id="carrinho" hidden>
+  <div class="sh"><button id="cartFechar" class="back" aria-label="Voltar">←</button><div><div class="shnce">🛒 Carrinho</div><div>vários produtos num mesmo plano</div></div></div>
+  <div class="shbody" id="cartCorpo"></div>
 </div>
 
 <div id="plano" hidden>
@@ -244,7 +251,7 @@
     <label class="fld">Senha da loja<span class="olho"><input id="acSenha" type="password" autocomplete="off"><button type="button" id="acVer" class="btn" aria-label="Mostrar senha">👁</button></span></label>
     <p id="acMsg" class="hint"></p>
     <button id="acEntrar" class="btn primary big">Entrar</button>
-    <p class="by">Consulta Tabela · v47</p>
+    <p class="by">Consulta Tabela · v48</p>
   </div>
 </div>
 <div id="lojas" hidden>
@@ -288,6 +295,7 @@
 <script src="digitar.js"></script>
 <script src="lojas.js"></script>
 <script src="vendas.js"></script>
+<script src="carrinho.js"></script>
 <script src="acesso.js"></script>
 </body>
 </html>
