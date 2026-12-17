@@ -158,6 +158,23 @@
         const f = { quem: S(h.quem), rotulo: S(h.rotulo || ''), mudancas: S(JSON.stringify(h.mudancas || [])), n: { integerValue: String(h.n ?? (h.mudancas || []).length) } };
         await commit([{ update: { name: doc('tabelas', tid, 'historico', id), fields: f }, updateMask: { fieldPaths: Object.keys(f) }, updateTransforms: [agora] }]);
       },
+      // Tabelas publicadas (pacotes): o adm escolhe se cada uma fica 'offline' (copiada para os aparelhos), 'online' (só com internet) ou 'apagada'
+      async listarPacotes(tid) {
+        const r = await api('POST', `${base}/tabelas/${tid}:runQuery`, { structuredQuery: { from: [{ collectionId: 'pacotes' }], select: { fields: ['rotulo', 'dia', 'modo', 'n', 'por', 'v'].map(fieldPath => ({ fieldPath })) }, limit: 100 } });
+        return (r || []).filter(x => x.document).map(x => { const c = lerCampos(x.document.fields); return { id: x.document.name.split('/').pop(), rotulo: c.rotulo || '', dia: c.dia || '', modo: c.modo || 'offline', n: Number(c.n) || 0, por: c.por || '', v: c.v || '' }; })
+          .sort((a, b) => (a.v < b.v ? 1 : -1));
+      },
+      async obterPacote(tid, id) {
+        const d = await api('GET', `${base}/tabelas/${tid}/pacotes/${encodeURIComponent(id)}`); const c = lerCampos(d.fields);
+        return { id, rotulo: c.rotulo || '', dia: c.dia || '', modo: c.modo || 'offline', n: Number(c.n) || 0, v: c.v || '', json: c.json || '[]' };
+      },
+      async gravarPacote(tid, p) {
+        const f = { rotulo: S(p.rotulo), dia: S(p.dia || ''), modo: S(p.modo || 'offline'), n: { integerValue: String(p.n || 0) }, por: S(p.por || ''), v: S(p.v), json: S(p.json) };
+        await commit([{ update: { name: doc('tabelas', tid, 'pacotes', p.id), fields: f }, updateMask: { fieldPaths: Object.keys(f) } }]);
+      },
+      async definirPacote(tid, id, { modo, v }) {
+        await commit([{ update: { name: doc('tabelas', tid, 'pacotes', id), fields: { modo: S(modo), v: S(v) } }, updateMask: { fieldPaths: ['modo', 'v'] } }]);
+      },
       async listarHistorico(tid, n) {
         const r = await api('POST', `${base}/tabelas/${tid}:runQuery`, { structuredQuery: { from: [{ collectionId: 'historico' }], orderBy: [{ field: { fieldPath: 't' }, direction: 'DESCENDING' }], limit: n || 30 } });
         return (r || []).filter(x => x.document).map(x => {
@@ -182,7 +199,7 @@
   function Memoria() {
     const tab = {}; let seq = 0;
     const T = () => 't' + String(++seq).padStart(10, '0');
-    const get = tid => (tab[tid] ||= { meta: null, itens: {}, hist: [], usu: {}, vendas: [], grupos: {} });
+    const get = tid => (tab[tid] ||= { meta: null, itens: {}, hist: [], usu: {}, vendas: [], grupos: {}, pac: {} });
     return {
       _tab: tab,
       async obterMeta(tid) { return get(tid).meta ? { ativa: 'sim', aviso: '', reset: '', rotuloEm: '', ...get(tid).meta } : null; },
@@ -211,6 +228,10 @@
         return { t };
       },
       async gravarHistorico(tid, h) { get(tid).hist.push({ ...h, t: new Date().toISOString(), n: h.n ?? h.mudancas.length }); },
+      async listarPacotes(tid) { return Object.values(get(tid).pac).map(p => { const { json, ...m } = p; return { ...m }; }).sort((a, b) => (a.v < b.v ? 1 : -1)); },
+      async obterPacote(tid, id) { const p = get(tid).pac[id]; if (!p) { const e = new Error('Não existe'); e.status = 404; throw e; } return { ...p }; },
+      async gravarPacote(tid, p) { get(tid).pac[p.id] = { ...p }; },
+      async definirPacote(tid, id, { modo, v }) { const p = get(tid).pac[id]; if (p) { p.modo = modo; p.v = v; } },
       async listarHistorico(tid, n) { return get(tid).hist.slice().reverse().slice(0, n || 30); }
     };
   }

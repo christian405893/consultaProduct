@@ -13,7 +13,7 @@
 <body>
 <header>
   <h1>Consulta Tabela</h1>
-  <span id="total" class="muted"></span><small id="ver" class="muted">v49</small>
+  <span id="total" class="muted"></span><small id="ver" class="muted">v50</small>
   <button id="lojaBtn" class="lojabtn">📍 Só neste aparelho</button><button id="tagBtn" class="tagbtn" hidden></button>
 </header>
 <div id="aviso" class="aviso" hidden></div>
@@ -76,6 +76,7 @@
 
   <!-- TABELA -->
   <section id="tab-tabela" class="tab">
+    <div class="card" id="pctCard" hidden><b>📦 Tabelas disponíveis</b><div id="pctLista"></div></div>
     <button id="digAbrir" class="btn primary big soadm">✍️ Adicionar tabela (digitar)</button>
     <div id="digPainel" class="soadm" hidden>
       <button id="digFechar" class="mini" style="align-self:auto">✕ fechar digitação</button>
@@ -144,6 +145,13 @@
         <div class="row"><button id="admBloquear" class="btn">🔒 Bloquear a loja para todos</button><button id="admLiberar" class="btn">🔓 Liberar a loja</button></div>
         <p id="admMsg" class="hint"></p>
       </div>
+      <div class="card" id="admPacotes">
+        <b>📦 Tabelas: offline ou só online</b>
+        <p class="hint">Publique a tabela atual e escolha, para cada uma, se fica <b>offline</b> nos celulares, <b>só online</b> ou se é <b>apagada</b>. Os celulares aplicam sua escolha quando abrirem com internet.</p>
+        <button id="admPublicar" class="btn big">➕ Publicar a tabela atual</button>
+        <div id="admPctLista"></div>
+        <p id="admPctMsg" class="hint"></p>
+      </div>
       <div class="card" id="admUsuarios"></div>
       <div class="card" id="admEntSai">
         <b>📥📤 O que entra e o que sai</b>
@@ -164,7 +172,7 @@
   <div class="a4cont"><div class="papel" id="a4Papel"></div></div>
 </div>
 <div id="bloqueio" hidden><div class="acbox"><h1 id="blTitulo"></h1><p id="blMsg" class="hint"></p><button id="blOk" class="btn primary big">OK</button></div></div>
-<div class="by fixo">by ronaldodev · v49</div>
+<div class="by fixo">by ronaldodev · v50</div>
 
 <nav>
   <button data-tab="busca" class="on">🔍<span>Buscar</span></button>
@@ -257,7 +265,7 @@
     <label class="fld">Senha da loja<span class="olho"><input id="acSenha" type="password" autocomplete="off"><button type="button" id="acVer" class="btn" aria-label="Mostrar senha">👁</button></span></label>
     <p id="acMsg" class="hint"></p>
     <button id="acEntrar" class="btn primary big">Entrar</button>
-    <p class="by">Consulta Tabela · v49</p>
+    <p class="by">Consulta Tabela · v50</p>
   </div>
 </div>
 <div id="lojas" hidden>
@@ -300,6 +308,7 @@
 <script src="app.js"></script>
 <script src="digitar.js"></script>
 <script src="lojas.js"></script>
+<script src="pacotes.js"></script>
 <script src="vendas.js"></script>
 <script src="carrinho.js"></script>
 <script src="acesso.js"></script>

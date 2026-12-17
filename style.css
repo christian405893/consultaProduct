@@ -219,3 +219,9 @@ nav button{min-width:0}
 /* modo JSON (colar texto) */
 .jsonmodo{margin-top:12px}.jsonmodo summary{cursor:pointer;font-weight:600;padding:8px 0}
 .jsonmodo textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #2a3350;background:#0f1424;color:inherit;font:12px/1.4 monospace}
+
+/* tabelas publicadas (offline / só online) */
+.pctLin{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd,#ddd);flex-wrap:wrap}
+.pctLin .btn{padding:6px 10px;font-size:13px}
+.pctBt{display:flex;gap:6px;flex-wrap:wrap}
+.pct-apagada{opacity:.55}

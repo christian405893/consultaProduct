@@ -24,6 +24,7 @@ service cloud.firestore {
       match /itens/{nce}       { allow get, list, create, update, delete: if true; }
       match /historico/{h}     { allow get, list, create: if true; }
       match /usuarios/{u}      { allow get, list, create, update: if true; }
+      match /pacotes/{p}       { allow get, list, create, update: if true; }   // tabelas publicadas (offline / só online)
       match /vendas/{v}        { allow get, list, create: if true; }
       match /grupos/{g}        { allow get, list, create, update, delete: if true; }
     }
