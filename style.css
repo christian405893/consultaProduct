@@ -215,3 +215,7 @@ nav button{min-width:0}
 #cartCorpo .planoCard .pl{font-size:20px}
 #cartPar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin:10px 0}#cartPar .chip{font-size:22px;padding:12px 0;text-align:center;justify-content:center;width:100%;min-width:0;margin:0;box-sizing:border-box}
 #cartCorpo .btn.big{font-size:20px;padding:16px;margin:10px 0}
+
+/* modo JSON (colar texto) */
+.jsonmodo{margin-top:12px}.jsonmodo summary{cursor:pointer;font-weight:600;padding:8px 0}
+.jsonmodo textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #2a3350;background:#0f1424;color:inherit;font:12px/1.4 monospace}

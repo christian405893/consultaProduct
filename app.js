@@ -516,6 +516,26 @@ $('#csv').onclick = async () => {
   const l = (await todos()).map(i => [i.nce, i.nome, i.qtd, i.defeito || 0, i.preco, i.g1, i.g2, i.folha].map(q).join(';'));
   baixar('produtos-nce.csv', '﻿NCE;Produto;Qtd;Quebrados;Preço;Seguro 1 ano;Seguro 2 anos;Folha\n' + l.join('\n'), 'text/csv');
 };
+// Modo JSON: exporta a tabela atual no mesmo formato do arquivo da semana (dá para importar de volta)
+$('#jsonExp').onclick = async () => {
+  const its = await todos();
+  if (!its.length) return toast('Tabela vazia');
+  const lj = (window._lojas && window._lojas.nomeLoja && window._lojas.nomeLoja()) || '';
+  const dia = its.map(i => i.dia || '').filter(Boolean).sort().pop() || hojeISO();
+  const prod = its.filter(i => i.preco !== undefined && i.preco !== '' || i.qtd !== undefined && i.qtd !== '')
+    .map(i => ({ grupo: String(i.grupo || ''), nce: i.nce, cor: i.cor || '', nome: i.nome || '', qtd: String(i.qtd ?? ''), preco: i.preco || '', cub: i.cub || '' }));
+  const seg = its.filter(i => i.g1 || i.g2).map(i => ({ grupo: String(i.grupo || ''), nce: i.nce, nome: i.nome || '', g1: i.g1 || '', g2: i.g2 || '' }));
+  const out = { loja: lj, dia, completo: false, geradoPor: 'exportado', produtos: prod, seguros: seg };
+  baixar(`tabela-${lj || 'loja'}-${dia}.json`, JSON.stringify(out, null, 1), 'application/json');
+  toast(`${prod.length} produtos e ${seg.length} seguros exportados`);
+};
+$('#jsonColar').onclick = async () => {
+  const t = $('#jsonTxt').value.trim();
+  if (!t) return toast('Cole o texto do JSON primeiro');
+  try {
+    if (await aplicarTabela(JSON.parse(t), { confirmar: true })) $('#jsonTxt').value = '';
+  } catch (err) { toast('JSON inválido: ' + (err.message || err)); }
+};
 $('#backup').onclick = async () => baixar('backup-nce.json', JSON.stringify(await todos()), 'application/json');
 $('#restore').onchange = async e => {
   try {
