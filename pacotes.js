@@ -102,8 +102,9 @@
   }
   async function mudar(id, modo) {
     const c = ctx(); if (!c) return;
-    if (modo === 'apagada' && !confirm('Apagar essa tabela?\n\nSai da lista e cada celular apaga a cópia offline assim que abrir com internet.')) return;
-    try { await c.b.definirPacote(c.t.tid, id, { modo, v: novoV() }); pctMsg({ offline: 'Agora fica disponível offline nos aparelhos.', online: 'Agora só abre com internet; os aparelhos apagam a cópia offline quando tiverem internet.', apagada: 'Apagada. Cada aparelho remove a cópia quando abrir com internet.' }[modo]); await sincronizar(); }
+    if (modo === 'apagada' && !confirm('Apagar essa tabela?\n\nSai da lista e cada celular apaga a cópia offline E a tabela principal assim que abrir com internet. Eles ficam sem tabela até você importar a nova.\n\nO mesmo vale para a sua tabela neste aparelho.')) return;
+    try { await c.b.definirPacote(c.t.tid, id, { modo, v: novoV() }); pctMsg({ offline: 'Agora fica disponível offline nos aparelhos.', online: 'Agora só abre com internet; os aparelhos apagam a cópia offline quando tiverem internet.', apagada: 'Apagada. Cada aparelho remove a cópia e a tabela principal quando abrir com internet.' }[modo]); await sincronizar();
+      if (modo === 'apagada' && L().apagarTudo) await L().apagarTudo(false); }
     catch (e) { pctMsg('Falhou: ' + (e.offline ? 'sem internet.' : e.message), true); }
   }
 

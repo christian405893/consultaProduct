@@ -167,14 +167,16 @@
   }
 
   /* ---------- aviso "Tabela atualizada" e logs ---------- */
-  function pintarAviso() {
+  async function pintarAviso() {
     const el = $('#aviso'), t = tabAtual();
     if (!el) return;
     if (!t || cfg.atual === 'local') { el.hidden = true; return; }
     const m = t.meta || {}, quando = m.rotuloEm ? dataHora(m.rotuloEm) : '';
+    let diaTab = ''; try { const ds = (await todos()).map(i => i.dia).filter(Boolean).sort(); if (ds.length) diaTab = diaBR(ds[ds.length - 1]); } catch { /* sem o dia */ }
+    const diaNova = (m.rotulo || '').replace(/^Tabela de\s*/i, '');
     if (cfg.admin && t.bloqueada) { el.hidden = false; el.className = 'aviso pend'; el.innerHTML = '🔒 <b>Loja bloqueada</b> para os vendedores (você, administrador, continua com acesso).'; return; }
-    if (t.pendente) { el.hidden = false; el.className = 'aviso pend'; el.innerHTML = `<div>📢 <b>Nova tabela disponível</b><br><small>Atualizada em ${esc(quando)}${m.rotuloPor ? ' · por ' + esc(m.rotuloPor) : ''}</small></div><button id="avAtualizar" class="btn primary">Atualizar tabela</button>`; return; }
-    if (quando && t.avisoFechado !== m.rotuloEm) { el.hidden = false; el.className = 'aviso ok'; el.innerHTML = `<div>✅ <b>Tabela atualizada</b><br><small>em ${esc(quando)}</small></div><span><button id="avLog" class="mini">Ver o que mudou</button> <button id="avFechar" class="mini" aria-label="Fechar aviso">✕</button></span>`; return; }
+    if (t.pendente) { el.hidden = false; el.className = 'aviso pend'; el.innerHTML = `<div>📢 <b>Nova tabela disponível</b><br><small>${diaNova ? '📅 Tabela de ' + esc(diaNova) + ' · ' : ''}atualizada em ${esc(quando)}${m.rotuloPor ? ' · por ' + esc(m.rotuloPor) : ''}</small></div><button id="avAtualizar" class="btn primary">Atualizar tabela</button>`; return; }
+    if (quando && t.avisoFechado !== m.rotuloEm) { el.hidden = false; el.className = 'aviso ok'; el.innerHTML = `<div>✅ <b>Tabela atualizada</b><br><small>${diaTab ? '📅 Tabela de ' + esc(diaTab) + ' · ' : ''}atualizada em ${esc(quando)}</small></div><span><button id="avLog" class="mini">Ver o que mudou</button> <button id="avFechar" class="mini" aria-label="Fechar aviso">✕</button></span>`; return; }
     el.hidden = true;
   }
   $('#aviso').addEventListener('click', async e => {
@@ -370,9 +372,9 @@
   /* ---------- administrador (entra pela tela de login com nome + código + senha de administrador) ---------- */
   const admMsg = (m, erro) => { const e = $('#admMsg'); if (e) { e.textContent = m || ''; e.className = 'hint' + (erro ? ' erro' : ''); } };
   const ctx = () => { const t = tabAtual(), b = backend(); if (!t || !b) { admMsg('Entre numa tabela de loja primeiro.', true); return null; } return { t, b }; };
-  $('#admApagar').onclick = async () => {
+  async function apagarTudo(pedir) {
     const c = ctx(); if (!c) return; const { t, b } = c;
-    if (!confirm(`Apagar a tabela "${t.nome}" de TODOS os aparelhos e da nuvem?\n\nOs vendedores ficam com a tabela vazia (cada aparelho apaga ao abrir com internet). Você importa a tabela nova depois.`)) return;
+    if (pedir && !confirm(`Apagar a tabela "${t.nome}" de TODOS os aparelhos e da nuvem?\n\nOs vendedores ficam com a tabela vazia (cada aparelho apaga ao abrir com internet). Você importa a tabela nova depois.`)) return;
     admMsg('Apagando…');
     let aviso = '';
     try { const n = await b.apagarItens(t.tid); aviso = `${n} produtos apagados da nuvem. `; }
@@ -384,7 +386,8 @@
       await buscar(); renderTabela(); pintarAviso();
       admMsg(aviso + 'Todos os aparelhos vão apagar a tabela local ao abrir com internet.');
     } catch (e) { admMsg('Falhou: ' + (e.offline ? 'sem internet.' : e.message), true); }
-  };
+  }
+  $('#admApagar').onclick = () => apagarTudo(true);
   $('#admBloquear').onclick = async () => {
     const c = ctx(); if (!c) return; const { t, b } = c;
     if (!confirm(`Bloquear a loja "${t.nome}"? Todos os vendedores perdem o acesso e a tabela some dos aparelhos (você continua com acesso).`)) return;
@@ -494,5 +497,5 @@
     const ativa = document.querySelector('nav button.on'); if (ativa && getComputedStyle(ativa).display === 'none') document.querySelector('nav button[data-tab="busca"]').click();
   }
   document.addEventListener('click', e => { if (e.target.id === 'tagBtn') aoTocarTag(); });
-  window._lojas = { be: () => backend(), tab: () => tabAtual(), gravar: () => gravar(), papel, CARGOS, pintarPapel, sync, cfg: () => cfg, trocar, acessar, acessarAdmin, sair, vendedor: () => cfg.vendedor || null, nomeLoja: () => { const t = tabAtual(); return t ? t.nome : ''; } };
+  window._lojas = { apagarTudo, be: () => backend(), tab: () => tabAtual(), gravar: () => gravar(), papel, CARGOS, pintarPapel, sync, cfg: () => cfg, trocar, acessar, acessarAdmin, sair, vendedor: () => cfg.vendedor || null, nomeLoja: () => { const t = tabAtual(); return t ? t.nome : ''; } };
 })();

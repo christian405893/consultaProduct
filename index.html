@@ -13,7 +13,7 @@
 <body>
 <header>
   <h1>Consulta Tabela</h1>
-  <span id="total" class="muted"></span><small id="ver" class="muted">v50</small>
+  <span id="total" class="muted"></span><small id="ver" class="muted">v51</small>
   <button id="lojaBtn" class="lojabtn">📍 Só neste aparelho</button><button id="tagBtn" class="tagbtn" hidden></button>
 </header>
 <div id="aviso" class="aviso" hidden></div>
@@ -77,8 +77,8 @@
   <!-- TABELA -->
   <section id="tab-tabela" class="tab">
     <div class="card" id="pctCard" hidden><b>📦 Tabelas disponíveis</b><div id="pctLista"></div></div>
-    <button id="digAbrir" class="btn primary big soadm">✍️ Adicionar tabela (digitar)</button>
-    <div id="digPainel" class="soadm" hidden>
+    <button id="digAbrir" class="btn primary big">✍️ Adicionar tabela (digitar)</button>
+    <div id="digPainel" hidden>
       <button id="digFechar" class="mini" style="align-self:auto">✕ fechar digitação</button>
     <div class="muted" id="digLoja"></div>
     <div id="digInicio">
@@ -114,7 +114,7 @@
       <button id="backup" class="btn soadm">Backup</button>
       <label class="btn soadm">Restaurar<input id="restore" type="file" accept="application/json" hidden></label>
     </div>
-    <div class="card soadm">
+    <div class="card">
       <b>📥 Importar tabela da semana</b>
       <p class="hint">Escolha o arquivo que o Christian mandou (ex.: <i>tabela-AMA-2026-12-09.json</i>, pode vir do WhatsApp). Ele já entra na tabela da loja e todos os vendedores veem.</p>
       <label class="btn primary">Escolher arquivo<input id="pronto2" type="file" accept="*/*" hidden></label>
@@ -172,7 +172,7 @@
   <div class="a4cont"><div class="papel" id="a4Papel"></div></div>
 </div>
 <div id="bloqueio" hidden><div class="acbox"><h1 id="blTitulo"></h1><p id="blMsg" class="hint"></p><button id="blOk" class="btn primary big">OK</button></div></div>
-<div class="by fixo">by ronaldodev · v50</div>
+<div class="by fixo">by ronaldodev · v51</div>
 
 <nav>
   <button data-tab="busca" class="on">🔍<span>Buscar</span></button>
@@ -265,7 +265,7 @@
     <label class="fld">Senha da loja<span class="olho"><input id="acSenha" type="password" autocomplete="off"><button type="button" id="acVer" class="btn" aria-label="Mostrar senha">👁</button></span></label>
     <p id="acMsg" class="hint"></p>
     <button id="acEntrar" class="btn primary big">Entrar</button>
-    <p class="by">Consulta Tabela · v50</p>
+    <p class="by">Consulta Tabela · v51</p>
   </div>
 </div>
 <div id="lojas" hidden>

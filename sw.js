@@ -1,4 +1,4 @@
-const CACHE = "nce-v50";
+const CACHE = "nce-v51";
 const FILES = [
   "./", "index.html", "app.js", "ocr-worker.js", "rec-worker.js", "simulador.js", "nuvem.js", "pdfimport.js", "nuvem-config.js", "digitar.js", "acesso.js", "lojas.js","pacotes.js","vendas.js", "carrinho.js", "parser.js", "paddle.js", "style.css", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png",
